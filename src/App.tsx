@@ -34,7 +34,7 @@ function Check() {
           10-country high-income average before running it. With the 33-country average described in the paper, pass-through is
           <span className="mono"> {(data.allItems.didEurope33 / 100 / data.exchangeRateChange).toFixed(2)}</span> instead of <span className="mono">0.16</span>, close to the main result.</li>
         <li><b>The countries left out are chosen with data from after the shock.</b> Choosing the ten most volatile countries with
-          pre-2015 data only gives <span className="mono">{pre.pt.toFixed(2)}</span>: the conclusion survives.</li>
+          pre-shock data only (January 2014 to January 2015) gives <span className="mono">{pre.pt.toFixed(2)}</span>: the conclusion survives.</li>
         <li><b>Small slips.</b> One row of the published tables (audio-visual equipment repair) repeats the row above it; and the
           treatment starts in February 2015 in the code, January in the text. Counting January as treated gives <span className="mono">{jan.pt.toFixed(2)}</span>.</li>
       </ol>
@@ -58,7 +58,7 @@ export default function App() {
             </div>
             <div>
               <h3>Data and approach</h3>
-              <p>Monthly consumer prices (Eurostat HICP) for Switzerland and 33 European countries, 2014–2015, split into 85 product groups.
+              <p>Monthly consumer prices (Eurostat HICP) for Switzerland and 33 European countries, 2014–2015: the all-items index and 84 product categories.
                 Swiss prices after the shock are compared with a “synthetic Switzerland”: a mix of European countries whose prices moved like Switzerland’s before 2015 but were not hit by the franc.</p>
             </div>
             <div>
@@ -78,7 +78,7 @@ export default function App() {
         <h2 id="h-gap">Before 2015 Swiss prices moved with Europe’s. Then they broke away.</h2>
         <div className="prose">
           <p>In 2014 Swiss prices rose and fell roughly in step with their neighbours. From February 2015 they slid while prices in the rest of
-            Europe went up. The paper compares Switzerland with seven different groups of countries. Switch them on and off: the break is there whichever you pick.</p>
+            Europe went up. The paper compares Switzerland with eight groups of countries: the 33-country European average and seven alternatives. Switch them on and off: the break is there whichever you pick.</p>
         </div>
         <PriceChart />
       </section>
@@ -100,7 +100,7 @@ export default function App() {
         <div className="prose">
           <p>Swiss prices were on average <b>1.23% lower</b> than the synthetic Switzerland after the shock. Measured against the 10% move in the
             exchange rate, that is a pass-through of <b>0.12</b>: most of the windfall was absorbed along the way by importers and retailers, and many prices
-            are set at home anyway, such as rents and services. The simpler method in the paper gives a higher number, but that is partly a coding slip (station 06).</p>
+            are set at home anyway, such as rents and services. The simpler method in the paper gives a higher number, but that is mostly due to a coding slip (station 06).</p>
         </div>
         <ResultsTable />
       </section>
@@ -152,7 +152,7 @@ export default function App() {
         </div>
         <div>
           <h4>Data</h4>
-          <p>Eurostat HICP (prc_hicp_midx) and SFSO import shares via the author’s package; EUR/CHF from the Swiss National Bank.</p>
+          <p>Eurostat HICP (prc_hicp_midx), SFSO import shares and the BLS tradability index of Johnson (2017) via the author’s package; EUR/CHF from the Swiss National Bank.</p>
           <h4>About</h4>
           <p>Franc Shock 2015 is a student team in the course Empirical Methods, University of Zurich, autumn 2026. Not affiliated with the author or the SNB.</p>
         </div>

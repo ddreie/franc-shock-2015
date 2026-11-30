@@ -36,7 +36,7 @@ export default function CategoryChart() {
       {view === 'table' && <CatTable cats={cats} />}
       <p className="caption">
         One-year pass-through from synthetic difference-in-differences, per category (our replication; the paper’s values in the tooltip and table).
-        Import shares: Swiss Federal Statistical Office. Tradability: BLS index of Johnson (2017), as used in the paper, on a log scale.
+        Import shares: Swiss Federal Statistical Office. Tradability: BLS index of Johnson (2017), as used in the paper, on a log scale; as in Fig. 5 of the paper, the tradability view plots the absolute value of the pass-through.
         Cross-category lines are correlations, not causal effects.
       </p>
     </figure>
@@ -87,6 +87,8 @@ function Ranking({ cats }: { cats: Category[] }) {
 function Scatter({ cats, xKey }: { cats: Category[]; xKey: 'importShare' | 'tradability' }) {
   const [hover, setHover] = useState<Category | null>(null);
   const isTrade = xKey === 'tradability';
+  // Tradability as in Fig. 5 of the paper: absolute pass-through against log tradability
+  const yv = (c: Category) => isTrade ? Math.abs(c.passThrough!) : c.passThrough!;
   const tx = (v: number) => isTrade ? Math.log1p(v) : v;
   const xmax = isTrade ? Math.log1p(800) : 1;
   const pts = cats.filter(c => c[xKey] !== null);
@@ -95,9 +97,9 @@ function Scatter({ cats, xKey }: { cats: Category[]; xKey: 'importShare' | 'trad
   const x = (v: number) => M.l + (tx(v) / xmax) * (W - M.l - M.r);
   const y = (v: number) => M.t + (1 - (v - ylo) / (yhi - ylo)) * (H - M.t - M.b);
   const n = pts.length;
-  const mx = pts.reduce((s, c) => s + tx(c[xKey]!), 0) / n, my = pts.reduce((s, c) => s + c.passThrough!, 0) / n;
+  const mx = pts.reduce((s, c) => s + tx(c[xKey]!), 0) / n, my = pts.reduce((s, c) => s + yv(c), 0) / n;
   const sxx = pts.reduce((s, c) => s + (tx(c[xKey]!) - mx) ** 2, 0);
-  const b = sxx > 0 ? pts.reduce((s, c) => s + (tx(c[xKey]!) - mx) * (c.passThrough! - my), 0) / sxx : 0;
+  const b = sxx > 0 ? pts.reduce((s, c) => s + (tx(c[xKey]!) - mx) * (yv(c) - my), 0) / sxx : 0;
   const a = my - b * mx;
   const xticks = isTrade ? [0, 1, 10, 100, 700] : [0, 0.25, 0.5, 0.75, 1];
 
@@ -114,15 +116,15 @@ function Scatter({ cats, xKey }: { cats: Category[]; xKey: 'importShare' | 'trad
         <text x={(W + M.l) / 2} y={H - 6} className="axis-title" textAnchor="middle">
           {isTrade ? 'How internationally traded the product is (log scale)' : 'Share of the product that is imported'}
         </text>
-        <text x={14} y={H / 2} className="axis-title" textAnchor="middle" transform={`rotate(-90 14 ${H / 2})`}>Pass-through</text>
+        <text x={14} y={H / 2} className="axis-title" textAnchor="middle" transform={`rotate(-90 14 ${H / 2})`}>{isTrade ? 'Pass-through (absolute value)' : 'Pass-through'}</text>
         {n > 2 && <line x1={M.l} x2={W - M.r} y1={y(a)} y2={y(a + b * xmax)} className="fit" />}
         {pts.map(c => (
-          <circle key={c.name} cx={x(c[xKey]!)} cy={y(c.passThrough!)} r={hover === c ? 7 : 5}
+          <circle key={c.name} cx={x(c[xKey]!)} cy={y(yv(c))} r={hover === c ? 7 : 5}
             className="pt" onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)} />
         ))}
       </svg>
       {hover && (
-        <div className="tooltip" style={{ left: `${(x(hover[xKey]!) / W) * 100}%`, top: `${(y(hover.passThrough!) / H) * 100 - 22}%` }}>
+        <div className="tooltip" style={{ left: `${(x(hover[xKey]!) / W) * 100}%`, top: `${(y(yv(hover)) / H) * 100 - 22}%` }}>
           <strong>{hover.name}</strong>
           {isTrade ? <>Tradability<b>{hover.tradability!.toFixed(1)}</b></> : <>Import share<b>{Math.round(hover.importShare! * 100)}%</b></>}
           <br />Pass-through<b>{hover.passThrough!.toFixed(2)}</b>
@@ -130,9 +132,7 @@ function Scatter({ cats, xKey }: { cats: Category[]; xKey: 'importShare' | 'trad
       )}
       <p className="readout">
         {n} categories with data. The red line is the best straight-line fit: {isTrade
-          ? (Math.abs(b) < 0.02
-            ? <>it is almost flat (slope <b>{b.toFixed(3)}</b> per log point). On its own, how widely a product is traded says little about its pass-through; import shares do better.</>
-            : <>the slope is <b>{b.toFixed(3)}</b> per log point of tradability.</>)
+          ? <>the slope is <b>{b.toFixed(3)}</b> per log point of tradability. As in the paper (Fig. 5), products that are traded more internationally show a larger pass-through.</>
           : <>going from a purely domestic (0%) to a fully imported product (100%) goes with a pass-through that is <b>{b.toFixed(2)}</b> higher.</>}
       </p>
     </div>

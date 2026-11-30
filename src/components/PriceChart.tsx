@@ -6,10 +6,10 @@ const W = 760, H = 380, M = { top: 24, right: 120, bottom: 36, left: 44 };
 const SHOCK = 12; // Jan 2015
 const DASH: Record<string, string> = {
   'Europe': '', 'Eurozone': '8 4', 'EU': '2 3', 'Direct neighbours': '10 3 2 3',
-  'Germanic': '1 4', 'Non-EUR': '5 2', 'High Gdp': '12 4 4 4',
+  'Germanic': '1 4', 'Exclud southern': '6 2 1 2', 'Non-EUR': '5 2', 'High Gdp': '12 4 4 4',
 };
 
-/** Station 02 (cf. Fig. 1–2 of the paper): Switzerland against every comparison group the paper uses. */
+/** Station 02 (cf. Fig. 1–2 of the paper): Switzerland against all eight comparison groups of the paper (baseline + seven alternatives). */
 export default function PriceChart() {
   const [shown, setShown] = useState<Record<string, boolean>>(Object.fromEntries(controlGroups.map(g => [g.key, true])));
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
@@ -59,7 +59,7 @@ export default function PriceChart() {
         ))}
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Consumer prices in Switzerland and seven European comparison groups, 2014 to 2015">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Consumer prices in Switzerland and eight European comparison groups, 2014 to 2015">
         <rect x={x(SHOCK)} y={M.top} width={x(n - 1) - x(SHOCK)} height={H - M.top - M.bottom} className="post" />
         {[99, 100, 101, 102, 103].map(t => (
           <g key={t}>

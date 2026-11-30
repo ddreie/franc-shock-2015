@@ -21,7 +21,7 @@ const questions = [
     a: [
       'Between February and December 2015, Swiss consumer prices were on average 1.23% lower than they would have been without the removal of the minimum exchange rate, measured against the weighted synthetic control and holding everything else in the model constant.',
       'With the 10.07% appreciation of the franc, $$\\text{PT} = \\frac{\\hat\\tau/100}{\\Delta S} = \\frac{-0.0123}{-0.1007} \\approx 0.12 .$$ A 1% appreciation lowered the expected Swiss price level by about 0.12% within the first year, so pass-through is far from complete.',
-      '$t = -1.23/0.48 \\approx -2.56$, so $|t| > 1.96$: significant at 5%. With a single treated country, however, this rests on placebo inference, i.e. on Switzerland behaving like the control countries in the absence of treatment.',
+      '$t = -1.2253/0.4769 \\approx -2.57$, so $|t| > 1.96$: significant at 5%. With a single treated country, however, this rests on placebo inference, i.e. on Switzerland behaving like the control countries in the absence of treatment.',
     ],
   },
   {

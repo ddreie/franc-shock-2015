@@ -32,6 +32,7 @@ export const controlGroups: { key: string; label: string; short: string }[] = [
   { key: 'EU', label: 'European Union', short: 'EU' },
   { key: 'Direct neighbours', label: 'Neighbours (DE, FR, IT, AT)', short: 'Neighbours' },
   { key: 'Germanic', label: 'German-speaking countries', short: 'German-speaking' },
+  { key: 'Exclud southern', label: 'Europe without the south (excl. ES, GR, IT, PT)', short: 'Excl. south' },
   { key: 'Non-EUR', label: 'European countries without the euro', short: 'Non-euro countries' },
   { key: 'High Gdp', label: 'High-income countries', short: 'High-income' },
 ];
