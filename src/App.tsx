@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import Rail from './components/Rail';
 import Hero from './components/Hero';
 import PriceChart from './components/PriceChart';
@@ -45,6 +46,7 @@ function Check() {
 export default function App() {
   return (
     <>
+      <Analytics />
       <Rail />
       <Hero />
 
